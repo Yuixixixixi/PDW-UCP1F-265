@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Anggota - Tech Community</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <a href="index.html">Home</a>
+        <a href="form.html">Daftar</a>
+        <a href="gallery.html">galeri</a>
+    </div>
+
+    <div class="main-wrapper">
+        <div class="section-box">
+            <h2>Form Pendaftaran Anggota</h2>
+            <form id="formPendaftaran">
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap:</label>
+                    <input type="text" id="nama" required placeholder="Masukkan nama lengkap" title="Nama lengkap">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" required placeholder="Masukkan email" title="Email">
+                </div>
+                <div class="form-group">
+                    <label for="minat">Minat:</label>
+                    <select id="minat" title="Minat">
+                        <option value="Web Design">Web Design</option>
+                        <option value="Networking">Networking</option>
+                        <option value="Cyber Security">Cyber Security</option>
+                    </select>
+                </div>
+                <button type="submit">Kirim Data</button>
+            </form>
+        </div>
+
+        <div id="hasilInput" class="section-box result-box hidden">
+            <h3>Data Terdaftar:</h3>
+            <p id="dataTeks"></p>
+        </div>
+    </div>
+
+    <script>
+        let listAnggota = [];
+
+        document.getElementById('formPendaftaran').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            let user = {
+                nama: document.getElementById('nama').value,
+                email: document.getElementById('email').value,
+                minat: document.getElementById('minat').value
+            };
+
+            listAnggota.push(user); // Simpan ke array
+            
+            alert("Pesan anda terkirim!");
+
+            // Menampilkan data di bawah
+            document.getElementById('hasilInput').style.display = "block";
+            document.getElementById('dataTeks').innerHTML = 
+                "Nama: " + user.nama + "<br>Email: " + user.email + "<br>Minat: " + user.minat;
+            
+            this.reset();
+        });
+    </script>
+</body>
+</html>

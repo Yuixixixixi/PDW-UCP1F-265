@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Tech Community</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <a href="index.html">Home</a>
+        <a href="form.html">Register</a>
+        <a href="gallery.html">Gallery</a>
+    </div>
+
+    <div class="main-wrapper">
+        
+        <div class="section-box">
+            <h2>Multimedia Collection</h2>
+            <h4>Event Photos</h4>
+            <img id="foto" src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600" alt="Event">
+            <br>
+            <button type="button" onclick="changePhoto()">Change Photo</button>
+        </div>
+
+        <div class="section-box">
+            <h4>Profile Video</h4>
+            <div class="responsive-media">
+                <video id="videoKita" width="100%" controls class="responsive-media__video">
+                    <source src="Katy Perry - Part Of Me (Lyric Video).mp4" type="video/mp4">
+                    Your browser does not support video.
+                </video>
+            </div>
+            <button type="button" onclick="infoVideo()" class="spaced-button">Info Video</button>
+        </div>
+
+        <div class="section-box">
+            <h4>Community Podcast (Katy Perry - Part Of Me)</h4>
+            <audio id="audioKita" controls class="full-width-audio">
+                <source src="Katy Perry - Part Of Me Lyric mp3.mp3" type="audio/mpeg">
+                Your browser does not support audio.
+            </audio>
+            <br>
+            <button type="button" onclick="playAudio()" class="spaced-button">Play Audio</button>
+            <button type="button" onclick="stopAudio()" class="danger-button">Stop Audio</button>
+        </div>
+
+    </div>
+
+    <script>
+        function changePhoto() {
+            document.getElementById('foto').src = "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600";
+            alert("Photo successfully changed!");
+        }
+
+        function infoVideo() {
+            alert("This video is the profile video Katy Perry - Part Of Me for Tech Community.");
+        }
+
+        function playAudio() {
+            const audio = document.getElementById('audioKita');
+            audio.play();
+            alert("Playing Katy Perry audio...");
+        }
+
+        // Additional stop function
+        function stopAudio() {
+            const audio = document.getElementById('audioKita');
+            audio.pause();
+            audio.currentTime = 0; // Reset to start
+            alert("Audio stopped.");
+        }
+    </script>
+</body>
+</html>
